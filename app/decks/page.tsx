@@ -1,3 +1,4 @@
+import { connection } from "next/server";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import { Suspense } from "react";
@@ -13,6 +14,7 @@ export default function DecksPage() {
 }
 
 async function DecksContent() {
+  await connection();
   const supabase = await createClient();
   const { data, error: claimsError } = await supabase.auth.getClaims();
 
