@@ -75,27 +75,29 @@ async function DecksContent() {
         ) : (
           <ul className="mt-10 grid gap-4 sm:grid-cols-2">
             {decks.map((deck) => (
-              <li
-                className="rounded-2xl border border-[#dfe4dc] bg-white p-6 shadow-[0_16px_50px_-40px_rgba(24,33,28,0.4)]"
-                key={deck.id}
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#78837b]">
-                      Mazo
-                    </p>
-                    <h2 className="mt-3 text-xl font-semibold tracking-tight">
-                      {deck.name}
-                    </h2>
+              <li key={deck.id}>
+                <Link
+                  className="block rounded-2xl border border-[#dfe4dc] bg-white p-6 shadow-[0_16px_50px_-40px_rgba(24,33,28,0.4)] transition hover:-translate-y-0.5 hover:border-[#a9c2ad] hover:shadow-[0_20px_55px_-40px_rgba(24,33,28,0.45)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#23644d]"
+                  href={`/decks/${deck.id}`}
+                >
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[#78837b]">
+                        Mazo
+                      </p>
+                      <h2 className="mt-3 text-xl font-semibold tracking-tight">
+                        {deck.name}
+                      </h2>
+                    </div>
+                    <span className="rounded-full bg-[#edf4ee] px-3 py-1 text-xs font-semibold text-[#23644d]">
+                      Estudiar →
+                    </span>
                   </div>
-                  <span className="rounded-full bg-[#edf4ee] px-3 py-1 text-xs font-semibold text-[#23644d]">
-                    Próximamente
-                  </span>
-                </div>
-                <p className="mt-5 text-sm leading-6 text-[#65716a]">
-                  Las cartas de estudio estarán disponibles en una próxima
-                  versión.
-                </p>
+                  <p className="mt-5 text-sm leading-6 text-[#65716a]">
+                    Repasá vocabulario técnico con cartas y repetición
+                    espaciada.
+                  </p>
+                </Link>
               </li>
             ))}
           </ul>

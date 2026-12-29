@@ -22,6 +22,12 @@ async function LoginContent({ searchParams }: LoginPageProps) {
     <main className="flex min-h-screen items-center justify-center px-5 py-12">
       <section className="w-full max-w-md rounded-3xl border border-[#dfe4dc] bg-white p-8 shadow-[0_24px_80px_-48px_rgba(24,33,28,0.35)] sm:p-10">
         <Link
+          className="mb-6 inline-flex text-sm font-medium text-[#65716a] transition hover:text-[#23644d]"
+          href="/"
+        >
+          ← Volver
+        </Link>
+        <Link
           className="text-sm font-bold tracking-wide text-[#23644d]"
           href="/"
         >
