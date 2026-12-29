@@ -25,17 +25,22 @@ con repetición espaciada.
    vez [`supabase/migrations/20261228233400_add_nine_technical_decks.sql`](./supabase/migrations/20261228233400_add_nine_technical_decks.sql)
    en **SQL Editor**. La migración es idempotente y no borra ni modifica el
    progreso existente.
-5. En **Authentication → Sign In / Providers → Email**, habilitá el proveedor
+5. Para agregar 100 cartas más (10 por mazo), ejecutá
+   [`supabase/migrations/20261228234900_add_100_workplace_cards.sql`](./supabase/migrations/20261228234900_add_100_workplace_cards.sql)
+   en **SQL Editor**. Es idempotente y no altera el progreso. La pantalla de
+   estudio ya carga todas las cartas del mazo y sus repasos pendientes; no hace
+   falta una migración adicional para ello.
+6. En **Authentication → Sign In / Providers → Email**, habilitá el proveedor
    Email y dejá activada la confirmación de email (**Confirm email**). Así el
    usuario debe abrir el enlace recibido antes de poder iniciar sesión.
-6. En **Authentication → URL Configuration**, configurá:
+7. En **Authentication → URL Configuration**, configurá:
    - **Site URL**: `http://localhost:3000`
    - **Redirect URLs**: agregá `http://localhost:3000/auth/confirm`
 
    Para un despliegue, reemplazá la URL del sitio y agregá también la URL exacta
    de callback del dominio desplegado. La plantilla predeterminada de
    confirmación de Supabase funciona con el callback de la aplicación.
-7. En proyectos alojados, el envío de email de prueba de Supabase puede tener
+8. En proyectos alojados, el envío de email de prueba de Supabase puede tener
    límites. Para uso real, configurá un proveedor SMTP en los ajustes de Auth.
 
 ## Variables locales
