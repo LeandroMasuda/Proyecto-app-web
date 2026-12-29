@@ -69,6 +69,8 @@ export function StudySession({
     setIsSaving(true);
     setSaveError(null);
 
+    const requestStarted = performance.now();
+
     try {
       const result = await saveReview(deckId, card.id, rating);
 
@@ -94,6 +96,12 @@ export function StudySession({
           : "No se pudo guardar la respuesta. Intentá de nuevo.",
       );
     } finally {
+      if (process.env.NODE_ENV !== "production") {
+        console.info("[review-timing-client]", {
+          roundTripMs:
+            Math.round((performance.now() - requestStarted) * 100) / 100,
+        });
+      }
       setIsSaving(false);
     }
   }

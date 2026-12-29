@@ -1,8 +1,8 @@
 # Inglés técnico
 
-Aplicación web para estudiar inglés técnico de informática. En esta primera
-versión se incluyen registro, inicio y cierre de sesión, y un listado protegido
-de mazos. La pantalla de estudio todavía no está implementada.
+Aplicación web para estudiar inglés técnico de informática con registro,
+inicio y cierre de sesión, listado protegido de mazos y una pantalla de estudio
+con repetición espaciada.
 
 ## Requisitos
 
@@ -21,17 +21,21 @@ de mazos. La pantalla de estudio todavía no está implementada.
    y ejecutalo. Esto crea las tablas, habilita RLS, agrega las políticas y
    carga el mazo de Git con 10 cartas. Ejecutá esta migración una sola vez por
    proyecto de Supabase.
-4. En **Authentication → Sign In / Providers → Email**, habilitá el proveedor
+4. Para agregar los nueve mazos nuevos con 90 cartas, ejecutá también una sola
+   vez [`supabase/migrations/20261228233400_add_nine_technical_decks.sql`](./supabase/migrations/20261228233400_add_nine_technical_decks.sql)
+   en **SQL Editor**. La migración es idempotente y no borra ni modifica el
+   progreso existente.
+5. En **Authentication → Sign In / Providers → Email**, habilitá el proveedor
    Email y dejá activada la confirmación de email (**Confirm email**). Así el
    usuario debe abrir el enlace recibido antes de poder iniciar sesión.
-5. En **Authentication → URL Configuration**, configurá:
+6. En **Authentication → URL Configuration**, configurá:
    - **Site URL**: `http://localhost:3000`
    - **Redirect URLs**: agregá `http://localhost:3000/auth/confirm`
 
    Para un despliegue, reemplazá la URL del sitio y agregá también la URL exacta
    de callback del dominio desplegado. La plantilla predeterminada de
    confirmación de Supabase funciona con el callback de la aplicación.
-6. En proyectos alojados, el envío de email de prueba de Supabase puede tener
+7. En proyectos alojados, el envío de email de prueba de Supabase puede tener
    límites. Para uso real, configurá un proveedor SMTP en los ajustes de Auth.
 
 ## Variables locales
